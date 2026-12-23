@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Davi Campanhã — Desenvolvedor Java &amp; AI Orchestrator</title>
+    <meta name="description" content="Portfólio de Davi Campanhã (Savigonn): desenvolvedor Java e AI Orchestrator. NeoStation X para PS2, PS4-PlayTime, Cody, bots e automação." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f2ec;
+        --bg-soft: #eceade;
+        --surface: #fffdf8;
+        --ink: #1c1a15;
+        --ink-soft: #55503f;
+        --line: #d8d2c0;
+        --accent: #c2570a;        /* Java orange, darkened for light bg */
+        --accent-strong: #9c4405;
+        --violet: #5b4bc4;
+        --code-bg: #17150f;
+        --code-ink: #ece7d8;
+        --code-dim: #9a937e;
+        --code-orange: #f5a54a;
+        --code-violet: #b3a6ff;
+        --code-green: #9ed08a;
+        --code-blue: #7fc7e8;
+        --chip-bg: #ece7d6;
+        --shadow: 0 18px 40px -18px rgba(28, 26, 21, .28);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12110d;
+          --bg-soft: #171610;
+          --surface: #1c1b15;
+          --ink: #f0ecdd;
+          --ink-soft: #b3ac97;
+          --line: #35321f;
+          --accent: #f59a3c;
+          --accent-strong: #ffb066;
+          --violet: #a99aff;
+          --code-bg: #0c0b08;
+          --code-ink: #ece7d8;
+          --code-dim: #8d8772;
+          --chip-bg: #26241a;
+          --shadow: 0 18px 40px -18px rgba(0, 0, 0, .65);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection { background: var(--accent); color: #fff; }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+
+      /* ---------- top nav ---------- */
+      nav {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; padding: 22px 0 6px;
+      }
+      .brand {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 1rem;
+        color: var(--ink); text-decoration: none; letter-spacing: -.01em;
+      }
+      .brand span { color: var(--accent); }
+      .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+      .nav-links a {
+        color: var(--ink-soft); text-decoration: none; font-size: .92rem; font-weight: 600;
+        padding: 8px 12px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--ink); background: var(--bg-soft); }
+
+      /* ---------- hero ---------- */
+      header.hero { padding: clamp(36px, 7vw, 84px) 0 clamp(28px, 5vw, 56px); }
+      .hero-grid {
+        display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 56px);
+        align-items: center;
+      }
+      .status {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 10px;
+        background: var(--surface);
+      }
+      .status .dot {
+        width: 9px; height: 9px; border-radius: 50%; background: #4caf6d;
+        box-shadow: 0 0 0 0 rgba(76, 175, 109, .5); animation: pulse 2.4s infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(76, 175, 109, .45); }
+        70% { box-shadow: 0 0 0 8px rgba(76, 175, 109, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(76, 175, 109, 0); }
+      }
+      h1 {
+        font-size: clamp(2.6rem, 6.5vw, 4.3rem); line-height: 1.04; letter-spacing: -.03em;
+        margin: 22px 0 14px; font-weight: 800;
+      }
+      h1 .hl { color: var(--accent); }
+      .role {
+        font-family: "JetBrains Mono", monospace; font-size: clamp(.95rem, 2.4vw, 1.1rem);
+        color: var(--violet); margin: 0 0 18px; font-weight: 500;
+      }
+      .role::before { content: "> "; color: var(--ink-soft); }
+      .caret {
+        display: inline-block; width: .55em; height: 1.05em; margin-left: 3px;
+        background: var(--violet); vertical-align: text-bottom; animation: blink 1.1s steps(1) infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+      .lead { font-size: clamp(1.02rem, 2.2vw, 1.16rem); color: var(--ink-soft); max-width: 34em; margin: 0 0 30px; }
+      .lead strong { color: var(--ink); }
+
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-weight: 700; font-size: .95rem; text-decoration: none;
+        padding: 12px 20px; border-radius: 12px; min-height: 48px;
+        border: 1px solid transparent; cursor: pointer; font-family: inherit;
+        transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-strong); }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .btn:active { transform: translateY(1px); }
+
+      /* ---------- code window ---------- */
+      .code-window {
+        background: var(--code-bg); border-radius: 16px; overflow: hidden;
+        box-shadow: var(--shadow); border: 1px solid rgba(128, 118, 84, .25);
+        font-family: "JetBrains Mono", monospace;
+      }
+      .code-bar {
+        display: flex; align-items: center; gap: 8px; padding: 12px 16px;
+        border-bottom: 1px solid rgba(236, 231, 216, .09);
+      }
+      .code-bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+      .code-bar i:nth-child(1) { background: #e05d4f; }
+      .code-bar i:nth-child(2) { background: #e8b34b; }
+      .code-bar i:nth-child(3) { background: #57ab5a; }
+      .code-bar span { margin-left: 8px; font-size: .78rem; color: var(--code-dim); }
+      .code-window pre {
+        margin: 0; padding: 20px 22px 24px; font-size: .82rem; line-height: 1.75;
+        color: var(--code-ink); overflow-x: auto; white-space: pre;
+      }
+      .k { color: var(--code-violet); }        /* keyword */
+      .t { color: var(--code-blue); }          /* type */
+      .s { color: var(--code-green); }         /* string */
+      .f { color: var(--code-orange); }        /* function / accent */
+      .c { color: var(--code-dim); font-style: italic; } /* comment */
+      .n { color: var(--code-ink); }
+
+      /* ---------- sections ---------- */
+      section { padding: clamp(34px, 6vw, 64px) 0; border-top: 1px solid var(--line); }
+      .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 30px; flex-wrap: wrap; }
+      .sec-head h2 { font-size: clamp(1.55rem, 3.6vw, 2.1rem); letter-spacing: -.02em; margin: 0; font-weight: 800; }
+      .sec-head .tag {
+        font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--accent);
+      }
+      .about p { color: var(--ink-soft); font-size: 1.05rem; max-width: 46em; margin: 0 0 16px; }
+      .about p strong { color: var(--ink); }
+      .about p:last-child { margin-bottom: 0; }
+
+      /* ---------- projects ---------- */
+      .project {
+        display: grid; grid-template-columns: 64px 1fr auto; gap: 22px; align-items: start;
+        padding: 28px 0; border-top: 1px dashed var(--line);
+      }
+      .project:first-of-type { border-top: none; padding-top: 4px; }
+      .project .num {
+        font-family: "JetBrains Mono", monospace; font-size: .95rem; font-weight: 700;
+        color: var(--accent); padding-top: 5px;
+      }
+      .project h3 { margin: 0 0 6px; font-size: 1.3rem; letter-spacing: -.01em; }
+      .project h3 a { color: var(--ink); text-decoration: none; }
+      .project h3 a:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+      .project p { margin: 0 0 14px; color: var(--ink-soft); max-width: 44em; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-family: "JetBrains Mono", monospace; font-size: .74rem; font-weight: 500;
+        background: var(--chip-bg); color: var(--ink-soft);
+        padding: 5px 11px; border-radius: 999px;
+      }
+      .project .go {
+        font-family: "JetBrains Mono", monospace; font-size: .82rem; font-weight: 700;
+        color: var(--accent-strong); text-decoration: none; white-space: nowrap;
+        padding: 10px 6px; min-height: 40px; display: inline-flex; align-items: center;
+      }
+      .project .go:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+      /* ---------- skills ---------- */
+      .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 40px); }
+      .skill-group h3 {
+        font-family: "JetBrains Mono", monospace; font-size: .82rem; font-weight: 700;
+        color: var(--violet); margin: 0 0 14px; letter-spacing: .02em;
+      }
+      .skill-group ul { list-style: none; margin: 0; padding: 0; }
+      .skill-group li {
+        padding: 9px 0; border-bottom: 1px solid var(--line);
+        font-weight: 600; font-size: .98rem; display: flex; justify-content: space-between; gap: 12px;
+      }
+      .skill-group li:last-child { border-bottom: none; }
+      .skill-group li small { color: var(--ink-soft); font-weight: 400; font-family: "JetBrains Mono", monospace; font-size: .76rem; text-align: right; }
+
+      /* ---------- contact / profiles ---------- */
+      .profile-row {
+        display: flex; align-items: center; gap: 18px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 20px 22px; margin-bottom: 14px; text-decoration: none; color: var(--ink);
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      a.profile-row:hover { border-color: var(--accent); transform: translateY(-2px); }
+      .profile-row .icon {
+        width: 52px; height: 52px; border-radius: 14px; flex: none;
+        display: grid; place-items: center; color: #fff;
+      }
+      .profile-row .icon svg { width: 27px; height: 27px; }
+      .icon-discord { background: #5865F2; }
+      .icon-github { background: #24292f; }
+      .icon-modrinth { background: #1bd96a; color: #0b2417; }
+      .profile-row .meta { flex: 1; min-width: 0; }
+      .profile-row .meta b { display: block; font-size: 1.05rem; }
+      .profile-row .meta span {
+        font-family: "JetBrains Mono", monospace; font-size: .85rem; color: var(--ink-soft);
+        display: block; overflow-wrap: anywhere;
+      }
+      .profile-row .arrow { font-family: "JetBrains Mono", monospace; color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+      .copy-btn {
+        font-family: "JetBrains Mono", monospace; font-size: .8rem; font-weight: 700;
+        background: var(--chip-bg); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 10px; padding: 10px 16px; min-height: 44px; cursor: pointer; flex: none;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+      .copy-btn.copied { background: #2e7d46; border-color: #2e7d46; color: #fff; }
+
+      footer {
+        border-top: 1px solid var(--line); padding: 30px 0 40px;
+        display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+        color: var(--ink-soft); font-size: .9rem;
+      }
+      footer .mono { font-family: "JetBrains Mono", monospace; font-size: .82rem; }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 860px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .skills-grid { grid-template-columns: 1fr; gap: 28px; }
+        .project { grid-template-columns: 40px 1fr; }
+        .project .go { grid-column: 2; padding-left: 0; }
+      }
+      @media (max-width: 520px) {
+        .nav-links a { padding: 8px 8px; font-size: .86rem; }
+        .profile-row { padding: 16px; gap: 13px; }
+        .profile-row .icon { width: 46px; height: 46px; }
+        .code-window pre { font-size: .68rem; padding: 16px 14px; line-height: 1.7; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .status .dot, .caret { animation: none; }
+        .btn, a.profile-row { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#topo">davi<span>.campanhã</span></a>
+        <div class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#habilidades">Habilidades</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </nav>
+
+      <header class="hero" id="topo">
+        <div class="hero-grid">
+          <div>
+            <span class="status"><span class="dot"></span> open source no GitHub como Savigonn</span>
+            <h1>Davi<br />Campanhã<span class="hl">.</span></h1>
+            <p class="role">Desenvolvedor Java &amp; AI Orchestrator<span class="caret" aria-hidden="true"></span></p>
+            <p class="lead">
+              Construo <strong>software de verdade</strong>: homebrew moderno para
+              PlayStation 2 e PS4, aplicativos desktop em Java, bots de Discord e
+              sistemas onde <strong>agentes de IA trabalham orquestrados</strong> —
+              do código ao console.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/Savigonn" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+              <a class="btn btn-ghost" href="https://modrinth.com/user/Savigonn" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.35 4.06c-.6-.1-1.23-.14-1.87-.11a8.97 8.97 0 0 0-5.3 1.9L1.8 3.47a11.6 11.6 0 0 1 5.93-3.2l4.62 3.8ZM5.5 7.53a9 9 0 1 0 13.55 11.85l-2.68-3.24a5.96 5.96 0 1 1-7.6-7.73l-3.27-.88Zm15.74 7.14a11.62 11.62 0 0 1-3.5 4.36l-3.56-4.3a8.93 8.93 0 0 0 .9-3.98l6.16 3.92ZM12 5.99a6.02 6.02 0 0 1 3.05.83L12.7 9.66a3 3 0 1 0 1.47 3.62l2.48 3A6.01 6.01 0 1 1 12 5.99Z"/></svg>
+                Modrinth
+              </a>
+              <button class="btn btn-ghost" id="copyDiscordTop" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28h-.05A19.7 19.7 0 0 0 3.64 4.37 20.2 20.2 0 0 0 .11 18.06a19.9 19.9 0 0 0 6.04 3.03c.24-.33.47-.68.66-1.03a12.9 12.9 0 0 1-1.04-.5c.09-.07.17-.14.25-.21a14.2 14.2 0 0 0 12 0c.08.07.16.14.25.21-.33.2-.68.36-1.04.5.19.35.42.7.66 1.03a19.8 19.8 0 0 0 6.03-3.03 20.1 20.1 0 0 0-3.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg>
+                <span class="copy-label">Discord: Savigonn</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="code-window" aria-label="Cartão de perfil em código Java">
+            <div class="code-bar"><i></i><i></i><i></i><span>DaviCampanha.java</span></div>
+            <pre><code><span class="k">public class</span> <span class="t">DaviCampanha</span> <span class="k">implements</span> <span class="t">Developer</span> {
+
+  <span class="t">String</span> nome      = <span class="s">"Davi Campanhã"</span>;
+  <span class="t">String</span> username  = <span class="s">"Savigonn"</span>;
+  <span class="t">String</span>[] stack   = { <span class="s">"Java"</span>, <span class="s">"C"</span>, <span class="s">"Python"</span> };
+  <span class="t">String</span> foco      = <span class="s">"AI Orchestration"</span>;
+
+  <span class="c">// agentes certos, na ordem certa,</span>
+  <span class="c">// entregando software de verdade</span>
+  <span class="k">void</span> <span class="f">build</span>() {
+    orquestrar(agentes).executar();
+  }
+}</code></pre>
+          </div>
+        </div>
+      </header>
+
+      <section id="sobre">
+        <div class="sec-head">
+          <h2>Sobre mim</h2>
+          <span class="tag">// quem escreve o código</span>
+        </div>
+        <div class="about">
+          <p>
+            Sou o Davi — no GitHub, no Discord e no Modrinth, sou o <strong>Savigonn</strong>.
+            Desenvolvo principalmente em <strong>Java</strong>: aplicativos desktop completos,
+            com interface, banco de dados local e integração com hardware e sistemas externos.
+          </p>
+          <p>
+            Como <strong>AI Orchestrator</strong>, meu trabalho é coordenar agentes e modelos de IA
+            como uma equipe: divido problemas, delego tarefas, reviso resultados e integro tudo
+            em sistemas que funcionam de ponta a ponta — do homebrew nativo para PlayStation 2
+            e PS4 a bots de Discord, automações de casa inteligente e assistentes de desktop.
+          </p>
+          <p>
+            Gosto de projeto que sai do papel e roda em hardware de verdade: console, PC e
+            celular, testado um passo de cada vez.
+          </p>
+        </div>
+      </section>
+
+      <section id="projetos">
+        <div class="sec-head">
+          <h2>Projetos</h2>
+          <span class="tag">// do console ao desktop</span>
+        </div>
+
+        <article class="project">
+          <div class="num">01</div>
+          <div>
+            <h3><a href="https://github.com/Savigonn/NeoStation-X" target="_blank" rel="noopener">NeoStation X</a></h3>
+            <p>
+              NeoStation X — um sistema homebrew completo e moderno para PlayStation 2.
+              Perfis de jogador, biblioteca de jogos com capas e tempo de jogo, temas,
+              loja de homebrews gratuitos, FTP, navegador leve e atualizações OTA
+              direto pelo GitHub, tudo pensado para usar só no console, sem PC.
+            </p>
+            <div class="chips">
+              <span class="chip">C</span><span class="chip">PS2 homebrew</span>
+              <span class="chip">OTA via GitHub</span>
+              <span class="chip">produto pago</span><span class="chip">FTP</span>
+              <span class="chip">RetroAchievements</span>
+            </div>
+          </div>
+          <a class="go" href="https://github.com/Savigonn/NeoStation-X" target="_blank" rel="noopener">ver código →</a>
+        </article>
+
+        <article class="project">
+          <div class="num">02</div>
+          <div>
+            <h3><a href="https://github.com/Savigonn/PS4-PlayTime" target="_blank" rel="noopener">PS4-PlayTime</a></h3>
+            <p>
+              Aplicativo que registra quanto tempo você joga cada jogo no PS4. A versão
+              Windows, em Java/JavaFX, conecta ao console via FTP (GoldHEN) para detectar
+              jogos e sessões; a versão nativa roda no próprio PS4, com plugin em C que
+              conta as sessões em segundo plano e um visualizador próprio no console.
+            </p>
+            <div class="chips">
+              <span class="chip">Java</span><span class="chip">JavaFX</span><span class="chip">C</span>
+              <span class="chip">PS4 homebrew</span><span class="chip">GoldHEN</span>
+            </div>
+          </div>
+          <a class="go" href="https://github.com/Savigonn/PS4-PlayTime" target="_blank" rel="noopener">ver código →</a>
+        </article>
+
+        <article class="project">
+          <div class="num">03</div>
+          <div>
+            <h3>Cody — assistente de desktop</h3>
+            <p>
+              Chatbot de desktop para Windows, feito para a família toda: conversa em
+              português com Markdown completo, temas e fontes ajustáveis, conversas
+              arquivadas com PIN, anexos e biblioteca. Funciona online com modelos
+              gratuitos e, sem internet, com um modelo local no próprio PC.
+            </p>
+            <div class="chips">
+              <span class="chip">Java</span><span class="chip">Swing</span>
+              <span class="chip">IA online e offline</span><span class="chip">Markdown</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="num">04</div>
+          <div>
+            <h3>Apps para PlayStation 2</h3>
+            <p>
+              Aplicativos nativos em formato ELF para o PS2: um explorador de arquivos
+              e um reprodutor de música, com suporte a pendrive em exFAT/FAT32 e aos
+              dois memory cards, interface pensada para a TV e controle pelo DualShock 2.
+            </p>
+            <div class="chips">
+              <span class="chip">C</span><span class="chip">PS2 homebrew</span>
+              <span class="chip">exFAT</span><span class="chip">ELF</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="num">05</div>
+          <div>
+            <h3>Coyote — bot de Discord</h3>
+            <p>
+              Bot completo estilo Loritta: moderação (ban, kick, mute, avisos), sistema
+              de tickets com transcrição, economia com moedas próprias, níveis e XP,
+              enquetes, lembretes e painel web de administração — 32 comandos slash
+              em Python, com dashboard próprio.
+            </p>
+            <div class="chips">
+              <span class="chip">Python</span><span class="chip">discord.py</span>
+              <span class="chip">SQLite</span><span class="chip">dashboard web</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="num">06</div>
+          <div>
+            <h3>Marketplace de Sistemas &amp; Rio Open World</h3>
+            <p>
+              Um marketplace para vender sistemas digitais, com cadastro, login por
+              código de e-mail, planos por assinatura e painel de administração — e um
+              jogo de mundo aberto no navegador, estilo GTA, ambientado no Rio de
+              Janeiro e otimizado para rodar bem em PC modesto.
+            </p>
+            <div class="chips">
+              <span class="chip">HTML · CSS · JS</span><span class="chip">web</span>
+              <span class="chip">assinaturas</span><span class="chip">jogo 3D</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <section id="habilidades">
+        <div class="sec-head">
+          <h2>Habilidades</h2>
+          <span class="tag">// caixa de ferramentas</span>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>LINGUAGENS</h3>
+            <ul>
+              <li>Java <small>principal</small></li>
+              <li>Python <small>bots &amp; automação</small></li>
+              <li>C <small>homebrew PS2 e PS4</small></li>
+              <li>HTML · CSS · JS <small>web</small></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>DESENVOLVIMENTO</h3>
+            <ul>
+              <li>JavaFX &amp; Swing <small>desktop</small></li>
+              <li>discord.py <small>bots</small></li>
+              <li>SQLite &amp; JSON <small>dados locais</small></li>
+              <li>Git &amp; GitHub <small>open source</small></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>IA &amp; AUTOMAÇÃO</h3>
+            <ul>
+              <li>Orquestração de agentes <small>multi-agente</small></li>
+              <li>IA online e offline <small>modelos gratuitos e locais</small></li>
+              <li>Home Assistant <small>casa inteligente</small></li>
+              <li>Atualizações OTA <small>GitHub Releases</small></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato">
+        <div class="sec-head">
+          <h2>Onde me encontrar</h2>
+          <span class="tag">// Savigonn em todo lugar</span>
+        </div>
+
+        <a class="profile-row" href="https://github.com/Savigonn" target="_blank" rel="noopener">
+          <span class="icon icon-github">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </span>
+          <span class="meta">
+            <b>GitHub</b>
+            <span>github.com/Savigonn — código e projetos open source</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="profile-row" href="https://modrinth.com/user/Savigonn" target="_blank" rel="noopener">
+          <span class="icon icon-modrinth">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.35 4.06c-.6-.1-1.23-.14-1.87-.11a8.97 8.97 0 0 0-5.3 1.9L1.8 3.47a11.6 11.6 0 0 1 5.93-3.2l4.62 3.8ZM5.5 7.53a9 9 0 1 0 13.55 11.85l-2.68-3.24a5.96 5.96 0 1 1-7.6-7.73l-3.27-.88Zm15.74 7.14a11.62 11.62 0 0 1-3.5 4.36l-3.56-4.3a8.93 8.93 0 0 0 .9-3.98l6.16 3.92ZM12 5.99a6.02 6.02 0 0 1 3.05.83L12.7 9.66a3 3 0 1 0 1.47 3.62l2.48 3A6.01 6.01 0 1 1 12 5.99Z"/></svg>
+          </span>
+          <span class="meta">
+            <b>Modrinth</b>
+            <span>modrinth.com/user/Savigonn — mods e projetos de Minecraft</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <div class="profile-row">
+          <span class="icon icon-discord">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28h-.05A19.7 19.7 0 0 0 3.64 4.37 20.2 20.2 0 0 0 .11 18.06a19.9 19.9 0 0 0 6.04 3.03c.24-.33.47-.68.66-1.03a12.9 12.9 0 0 1-1.04-.5c.09-.07.17-.14.25-.21a14.2 14.2 0 0 0 12 0c.08.07.16.14.25.21-.33.2-.68.36-1.04.5.19.35.42.7.66 1.03a19.8 19.8 0 0 0 6.03-3.03 20.1 20.1 0 0 0-3.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg>
+          </span>
+          <span class="meta">
+            <b>Discord</b>
+            <span>usuário: Savigonn — me adiciona por lá</span>
+          </span>
+          <button class="copy-btn" id="copyDiscordCard" type="button">copiar usuário</button>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 Davi Campanhã · Savigonn</span>
+        <span class="mono">feito com Java, café e agentes bem orquestrados</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var USERNAME = "Savigonn";
+
+        function flashCopied(btn, originalHTML) {
+          btn.classList.add("copied");
+          var label = btn.querySelector(".copy-label") || btn;
+          var old = label.textContent;
+          label.textContent = "copiado ✓";
+          setTimeout(function () {
+            btn.classList.remove("copied");
+            label.textContent = old;
+          }, 2000);
+        }
+
+        function copyUsername(btn) {
+          function done() { flashCopied(btn); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(USERNAME).then(done, function () { fallback(); });
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = USERNAME;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { /* sem clipboard: o usuário está visível na página */ }
+            document.body.removeChild(ta);
+          }
+        }
+
+        ["copyDiscordTop", "copyDiscordCard"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener("click", function () { copyUsername(el); });
+        });
+      })();
+    </script>
+  </body>
+</html>
